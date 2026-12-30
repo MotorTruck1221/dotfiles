@@ -61,6 +61,11 @@
                         inherit inputs pkgs-unstable;
                         hosname = "sniper";
                     };
+                    modules = [
+                        ./base.nix
+                        ./systems/sniper
+                        sops-nix.nixosModules.default
+                    ];
                 };
                 "vps-1" = nixpkgs.lib.nixosSystem {
                     inherit system;
