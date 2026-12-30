@@ -55,6 +55,13 @@
                         sops-nix.nixosModules.default
                     ];
                 };
+                "sniper" = nixpkgs.lib.nixosSystem {
+                    inherit system;
+                    specialArgs = {
+                        inherit inputs pkgs-unstable;
+                        hosname = "sniper";
+                    };
+                };
                 "vps-1" = nixpkgs.lib.nixosSystem {
                     inherit system;
                     specialArgs = {

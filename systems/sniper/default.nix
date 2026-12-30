@@ -1,0 +1,20 @@
+{ config, pkgs, inputs, lib, ... }:
+{
+  imports = [
+  	./hardware.nix
+    ../../modules/servers
+  ];
+
+  #sops.age.sshKeyPaths = [ "/home/motortruck1221/.ssh/id_ed25519" ];
+  #sops.age.keyFile = "/home/motortruck1221/.hidden/key.txt";
+  #sops.age.generateKey = false;
+
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+  networking.networkmanager.enable = true;
+  # networking.firewall.allowedTCPPorts = [ ... ];
+  # networking.firewall.allowedUDPPorts = [ ... ];
+  networking.firewall.enable = false; 
+  #networking.useDHCP = lib.mkDefault true;
+  system.stateVersion = "24.11";
+}
